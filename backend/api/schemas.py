@@ -27,6 +27,8 @@ class TurnIn(_Strict):
     def text_must_not_contain_nul(cls, value: str) -> str:
         if "\x00" in value:
             raise ValueError("text must not contain a NUL character")
+        if not value.strip():
+            raise ValueError("text must not be blank")
         return value
 
 
