@@ -4,7 +4,7 @@ Messages are fixed strings. They never contain stack traces, paths, SQL, submitt
 or API keys; the details go to the log instead.
 """
 import logging
-
+import re
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -52,7 +52,8 @@ def _validation_message(exc: RequestValidationError) -> str:
     return f"{field}: {first['msg']}" if field else str(first["msg"])
 
 
-def register_error_handlers(app: FastAPI) -> None:
+def register_error_handlers(app: FastAPI, allowed_origin_regex: str | None = None) -> None:
+    origin_pattern = re.compile(allowed_origin_regex) if allowed_origin_regex else None
     @app.exception_handler(RequestValidationError)
     async def on_validation_error(request: Request, exc: RequestValidationError) -> JSONResponse:
         logger.info("validation error path=%s", request.url.path)
@@ -77,4 +78,10 @@ def register_error_handlers(app: FastAPI) -> None:
     @app.exception_handler(Exception)
     async def on_unexpected_error(request: Request, exc: Exception) -> JSONResponse:
         logger.error("unexpected error path=%s", request.url.path, exc_info=exc)
-        return _error_response(500, "internal_error", "Something went wrong. Please try again.")
+        response = _error_response(500, "internal_error", "Something went wrong. Please try again.")
+        # for allowed origins only. Without it the browser hides the body from the extension.
+        origin = request.headers.get("origin")
+        if origin_pattern is not None and origin and origin_pattern.fullmatch(origin):
+            response.headers["access-control-allow-origin"] = origin
+            response.headers["vary"] = "Origin"
+        return response
