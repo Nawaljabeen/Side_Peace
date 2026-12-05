@@ -1,3 +1,4 @@
+"""Application factory: builds the FastAPI app from injected collaborators (DIP)."""
 import logging
 from collections.abc import Awaitable, Callable, Sequence
 from contextlib import asynccontextmanager

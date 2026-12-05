@@ -12,7 +12,8 @@ _TEMPLATE = (
 )
 
 
-class PromptFactory:
+# Simple factory with one build method by design.
+class PromptFactory:  # pylint: disable=too-few-public-methods
     @staticmethod
     def build_sidekick_prompt(context: list[Turn], question: str) -> str:
         if not question.strip():
