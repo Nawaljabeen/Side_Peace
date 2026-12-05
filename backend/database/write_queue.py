@@ -43,6 +43,13 @@ class WriteQueue:
             except Exception as exc:  # forwarded to the awaiting caller; one failed job must not kill the worker
                 if not future.done():
                     future.set_exception(exc)
+            except asyncio.CancelledError:
+                # The job cancelled itself: tell its caller, keep serving. If stop() cancelled the worker
+                # instead, the task is being cancelled and the error must go on.
+                if not future.done():
+                    future.cancel()
+                if asyncio.current_task().cancelling():
+                    raise
             else:
                 if not future.done():
                     future.set_result(result)
