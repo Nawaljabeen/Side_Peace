@@ -1,0 +1,18 @@
+# CI evidence register
+
+Collected from GitHub Actions on 2026-12-06. Durations are `updated_at - created_at`; URLs are the authoritative run records. The coverage-upload workflow change in this branch must run after its PR is opened; it is not retroactively present in the runs below.
+
+| ID | Branch / commit | Trigger | Conclusion | Duration | Evidence |
+|---|---|---|---|---:|---|
+| CI-01 | `feature/content-relay` / `50c9cb9` | pull request | **failure** | 20 s | [run 45008266443](https://github.com/Nawaljabeen/Side_Peace/actions/runs/45008266443) |
+| CI-02 | `feature/content-relay` / `165d7eec` | pull request | success | 32 s | [run 45009976775](https://github.com/Nawaljabeen/Side_Peace/actions/runs/45009976775) |
+| CI-03 | `refactor/load-env-file` / `7658468` | pull request | success | 22 s | [run 47534807582](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47534807582) |
+| CI-04 | `main` / `4235764` | push (merge PR #59) | success | 28 s | [run 47550176209](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47550176209) |
+| CI-05 | `fix/fagan-group-c` / `459cfc7` | pull request | success | 30 s | [run 47559656781](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47559656781) |
+| CI-06 | `main` / `5bdc906` | push (merge PR #62) | success | 21 s | [run 47560447006](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47560447006) |
+
+CI-01 to CI-02 is the genuine red-to-green story: the content-relay PR failed at `50c9cb9`, then passed after the test timing correction at `165d7eec`. Capture browser screenshots of the linked GitHub pages into this directory as `ci-01-*.png` through `ci-06-*.png` only if the page visibly shows the corresponding run, SHA and conclusion.
+
+## Freeze-run addition required
+
+After merge, append the run for the freeze tag/commit and verify both jobs succeeded. Download the `backend-coverage` and `extension-coverage` artifacts from that run; those artifact names come from the CI change in `c11e96b` and will not exist on older runs.
