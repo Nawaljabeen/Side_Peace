@@ -63,7 +63,7 @@ class SQLiteAdapter(AbstractStorageAdapter):
         if cls._instance is not None:
             cls._instance.close()
             cls._instance = None
-            
+
     @classmethod
     async def areset_instance(cls) -> None:
         instance = cls._instance

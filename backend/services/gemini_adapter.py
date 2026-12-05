@@ -5,7 +5,9 @@ The API key travels only in the x-goog-api-key header and is never logged or put
 """
 import asyncio
 import logging
+
 import httpx
+
 from errors import ProviderBadResponseError, ProviderRateLimitError, ProviderTimeoutError
 from services.llm_provider import AbstractLLMProvider
 
