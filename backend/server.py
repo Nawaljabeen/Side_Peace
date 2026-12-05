@@ -28,7 +28,7 @@ def build_production_app(settings: Settings) -> FastAPI:
     pruner = ContextPruner(settings.max_context_turns, settings.max_context_tokens)
 
     async def close_storage() -> None:
-        SQLiteAdapter.reset_instance()
+        await SQLiteAdapter.areset_instance()
 
     return create_app(provider, storage, pruner, shutdown_hooks=[provider.aclose, close_storage])
 

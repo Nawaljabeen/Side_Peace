@@ -1,0 +1,6 @@
+﻿api\query.py:21:32: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+api\query.py:22:37: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+api\sync.py:13:62: B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+database\write_queue.py:43:20: BLE001 Do not catch blind exception: `Exception`
+main.py:40:20: BLE001 Do not catch blind exception: `Exception`
+Found 5 errors.

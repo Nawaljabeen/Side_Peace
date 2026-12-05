@@ -1,3 +1,4 @@
+"""GET /health: liveness check used by the side panel at start-up."""
 from fastapi import APIRouter
 
 router = APIRouter(tags=["health"])

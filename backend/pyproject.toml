@@ -1,0 +1,19 @@
+# Project quality standards for the Python side (SE431 static-analysis configuration).
+# One place for the limits every tool enforces, so local runs and CI agree.
+
+[tool.ruff]
+line-length = 120
+exclude = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "BLE", "C4", "UP"]
+
+[tool.pylint.format]
+max-line-length = 120
+
+[tool.pylint.main]
+ignore = ["tests"]
+
+[tool.pylint."messages control"]
+# Nothing is disabled globally. Findings that are correct-by-design are justified
+# at the site with an inline disable and a reason, so they stay visible in review.

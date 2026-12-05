@@ -1,4 +1,4 @@
-"""SQLite storage adapter (Singleton). Implements REQ-F03, REQ-Q05 and REQ-Q07.
+"""SQLite storage adapter (Singleton).
 
 One adapter object owns the one connection to the database file. Parameterised SQL only.
 I/O runs in a worker thread (asyncio.to_thread) so the event loop is never blocked.
@@ -19,11 +19,13 @@ from services.models import Turn
 
 logger = logging.getLogger("sidepeace")
 
+DEFAULT_DB_PATH = "sidepeace.db"
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 
 
 class SQLiteAdapter(AbstractStorageAdapter):
     _instance: "SQLiteAdapter | None" = None
+    _instance_lock = threading.Lock()  # two threads must not both build the first instance
 
     def __init__(self, db_path: str) -> None:
         self._db_path = db_path
@@ -49,11 +51,12 @@ class SQLiteAdapter(AbstractStorageAdapter):
 
     @classmethod
     def get_instance(cls, db_path: str | None = None) -> "SQLiteAdapter":
-        if cls._instance is None:
-            cls._instance = cls(db_path or settings.DEFAULT_DB_PATH)
-        elif db_path is not None and db_path != cls._instance._db_path:
-            raise StorageError("the storage adapter is already open on a different database file")
-        return cls._instance
+        with cls._instance_lock:
+            if cls._instance is None:
+                cls._instance = cls(db_path or settings.DEFAULT_DB_PATH)
+            elif db_path is not None and db_path != cls._instance._db_path:
+                raise StorageError("the storage adapter is already open on a different database file")
+            return cls._instance
 
     @classmethod
     def reset_instance(cls) -> None:
@@ -62,8 +65,20 @@ class SQLiteAdapter(AbstractStorageAdapter):
             cls._instance.close()
             cls._instance = None
 
+    @classmethod
+    async def areset_instance(cls) -> None:
+        instance = cls._instance
+        if instance is not None:
+            await instance.aclose()
+        cls.reset_instance()
+
     def close(self) -> None:
         self._conn.close()
+
+    async def aclose(self) -> None:
+        """Let queued writes finish, then close the connection."""
+        await self._writes.stop()
+        self.close()
 
     async def get_turns(self, session_id: str) -> list[Turn]:
         return await self._run(self._get_turns_sync, session_id)

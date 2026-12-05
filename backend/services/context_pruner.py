@@ -11,7 +11,8 @@ def approximate_token_count(text: str) -> int:
     return -(-len(text) // 4)
 
 
-class ContextPruner:
+# Single Responsibility: pruning is the only thing this class does.
+class ContextPruner:  # pylint: disable=too-few-public-methods
     """Keeps the newest turns that satisfy both max_turns and max_tokens."""
 
     def __init__(

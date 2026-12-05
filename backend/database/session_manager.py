@@ -9,7 +9,8 @@ from database.base import AbstractStorageAdapter
 from services.models import Turn
 
 
-class Pruner(Protocol):
+# Structural type with exactly the one method SessionManager depends on (DIP).
+class Pruner(Protocol):  # pylint: disable=too-few-public-methods
     def prune(self, turns: list[Turn]) -> list[Turn]: ...
 
 
