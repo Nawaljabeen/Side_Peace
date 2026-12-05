@@ -11,8 +11,10 @@ Collected from GitHub Actions on 2026-12-06. Durations are `updated_at - created
 | CI-05 | `fix/fagan-group-c` / `459cfc7` | pull request | success | 30 s | [run 47559656781](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47559656781) |
 | CI-06 | `main` / `5bdc906` | push (merge PR #62) | success | 21 s | [run 47560447006](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47560447006) |
 | CI-07 | `feature/panel-controller-refactor` / `cb16659` | pull request #66 | success | 21 s | [run 47562816619](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47562816619) |
+| CI-08 | `feature/panel-controller-refactor` / `855606a` | pull request #66 | **failure** | 24 s | [run 47563103948](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47563103948) |
+| CI-09 | `feature/panel-controller-refactor` / `1beb8cc` | pull request #66 | success | 20 s | [run 47563284350](https://github.com/Nawaljabeen/Side_Peace/actions/runs/47563284350) |
 
-CI-01 to CI-02 is the genuine red-to-green story: the content-relay PR failed at `50c9cb9`, then passed after the test timing correction at `165d7eec`. Capture browser screenshots of the linked GitHub pages into this directory as `ci-01-*.png` through `ci-06-*.png` only if the page visibly shows the corresponding run, SHA and conclusion.
+CI-01 to CI-02 is the genuine red-to-green story: the content-relay PR failed at `50c9cb9`, then passed after the test timing correction at `165d7eec`. CI-08 to CI-09 supplies a second, current red-to-green pair: CI caught the jsdom wall-clock threshold flake (median 50.6857 ms against 50 ms); `1beb8cc` distinguishes the real-Chrome 50 ms acceptance target from the jsdom regression threshold and the next run passed both jobs. Capture browser screenshots of the linked GitHub pages into this directory as `ci-01-*.png` through `ci-09-*.png` only if the page visibly shows the corresponding run, SHA and conclusion.
 
 ## Freeze-run addition required
 
