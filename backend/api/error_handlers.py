@@ -49,10 +49,7 @@ def _error_response(status: int, code: str, message: str, headers: dict[str, str
 
 
 def _validation_message(exc: RequestValidationError) -> str:
-    errors = exc.errors()
-    if not errors:
-        return "The request is not valid."
-    first = errors[0]
+    first = exc.errors()[0]  # FastAPI raises this error only when at least one check failed
     field = ".".join(str(part) for part in first["loc"] if part != "body")
     return f"{field}: {first['msg']}" if field else str(first["msg"])
 
