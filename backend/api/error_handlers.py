@@ -1,4 +1,4 @@
-"""Turns every failure into the contract's error body: {"error": code, "message": safe text}.
+"""Turns every failure into the contract's error body: {"error": code, "message": safe text} (REQ-Q02, REQ-Q08).
 
 Messages are fixed strings. They never contain stack traces, paths, SQL, submitted values
 or API keys; the details go to the log instead.
