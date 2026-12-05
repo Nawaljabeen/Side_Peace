@@ -1,4 +1,4 @@
-"""GeminiAdapter (Adapter pattern): our neutral generate_response(prompt) <-> Google's REST format.
+"""GeminiAdapter (Adapter pattern): our neutral generate_response(prompt) <-> Google's REST format (REQ-F02, REQ-Q02).
 
 All Google-specific shapes and errors stay in this file. Failures become our typed errors.
 The API key travels only in the x-goog-api-key header and is never logged or put in a message.

@@ -1,4 +1,4 @@
-"""POST /sync: save one finished chat turn into the session's history."""
+"""POST /sync: save one finished chat turn into the session's history (REQ-F03, REQ-F05)."""
 from fastapi import APIRouter, Depends
 
 from api.dependencies import get_session_manager

@@ -69,3 +69,4 @@ Scenarios 3 to 6 matter because the single connection is shared: a transaction l
 ## Known limitations
 - Reads wait for an in-progress write (they share one connection under a lock); fine for one local user and short transactions.
 - The queue is unbounded (no back-pressure); acceptable for one local user.
+- `get_turns` reads a session's whole history and the pruner trims it afterwards; fine for one local user, and a database-side limit is the first change if a session ever grows very large (Fagan D-18, recorded as accepted).

@@ -1,4 +1,4 @@
-"""Request and response models: the API contract in code (docs/api-contract.md).
+"""Request and response models: the API contract in code (docs/api-contract.md; REQ-F05).
 
 Strict mode: "0" is not an integer index, 123 is not a text. Limits come from one constant each.
 """
@@ -27,6 +27,8 @@ class TurnIn(_Strict):
     def text_must_not_contain_nul(cls, value: str) -> str:
         if "\x00" in value:
             raise ValueError("text must not contain a NUL character")
+        if not value.strip():
+            raise ValueError("text must not be blank")
         return value
 
 

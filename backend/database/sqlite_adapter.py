@@ -9,6 +9,7 @@ import asyncio
 import logging
 import sqlite3
 import threading
+import settings
 from pathlib import Path
 
 from database.base import AbstractStorageAdapter
@@ -52,7 +53,7 @@ class SQLiteAdapter(AbstractStorageAdapter):
     def get_instance(cls, db_path: str | None = None) -> "SQLiteAdapter":
         with cls._instance_lock:
             if cls._instance is None:
-                cls._instance = cls(db_path or DEFAULT_DB_PATH)
+                cls._instance = cls(db_path or settings.DEFAULT_DB_PATH)
             elif db_path is not None and db_path != cls._instance._db_path:
                 raise StorageError("the storage adapter is already open on a different database file")
             return cls._instance
