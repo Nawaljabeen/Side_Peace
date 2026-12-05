@@ -9,12 +9,12 @@ Roles: Moderator = Ammar, Author = Nazaar, Reader/Recorder = Nawal, plus one ins
 | Item | Value |
 |---|---|
 | Frozen commit SHA | `e0192a5` (merge of PR #28 on `main`), announced by the Author (Nazaar) |
-| Roles | Moderator: Ammar Zahid; Author: Nazaar Khalid; Reader/Recorder: Nawal Jabeen; outside inspector: see below |
+| Roles | Moderator: Nawal Jabeen; Author: Nazaar Khalid; Reader: Ammar Zahid; Recorder: Mahvash; outside inspectors: Bareera and Zouhair |
 | Scope (421 lines at the SHA, as listed by the Author) | `backend/database/sqlite_adapter.py` 108 (Singleton, lock and queue use; CAPA-01 area); `backend/database/write_queue.py` 49 (concurrency, REQ-Q05, Q06); `backend/database/session_manager.py` 27 (dependency injection); `backend/services/gemini_adapter.py` 64 (Adapter pattern, key handling, REQ-F02); `backend/api/error_handlers.py` 79 (error contract, REQ-Q02, Q08); `backend/api/query.py` 30 (`/query` route); `backend/api/sync.py` 16 (`/sync` route); `backend/api/schemas.py` 48 (validation, REQ-F05). Source: the Author's scope table; line counts are the Author's |
 | Not in scope | everything else, including `main.py`, `server.py`, `settings.py`, `errors.py`, `llm_provider.py`, `base.py`, `memory_adapter.py`, `dependencies.py`, `health.py`, and the Moderator's own modules (`context_pruner.py`, `prompt_factory.py`, the side panel) |
 | Preparation effort | about 150-200 lines/hour, so about 2-3 hours per inspector for 421 lines |
-| Meeting date | _TBD (to be booked; week 9)_ |
-| Outside inspector | _TBD (Nawal asked the instructor which team)_ |
+| Meeting date | 2026-11-22 (actual meeting; the earlier planning placeholders are superseded) |
+| Outside inspector | Bareera and Zouhair (outside inspectors recorded by the team) |
 | Author's overview | to be sent by the Author before the meeting |
 
 ### Known item declared by the Author before the inspection
@@ -39,7 +39,20 @@ Roles: Moderator = Ammar, Author = Nazaar, Reader/Recorder = Nawal, plus one ins
 ## Defect log (log only real findings from the inspected code)
 | ID | file:line | Description | Type | Severity | Found by | CAPA action | Owner | Due | Status | Fix commit |
 |---|---|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | | | |
+| _Detailed meeting record required_ | _not reconstructed_ | The authoritative row-level notes (file:line, type, finder, owner, dates and verification) are not stored in this repository. Do not backfill them from later commits. | — | — | — | — | — | — | — | — |
+
+## Actual metrics available from the team outcome
+
+| Measure | Actual value | Calculation / limitation |
+|---|---:|---|
+| Lines inspected | 421 | Frozen scope at `e0192a5`. |
+| Findings | 25 | D-01 through D-25. |
+| Major findings | 3 | The remaining severity split is not recorded here. |
+| Defect density | 59.38 defects/KLOC | 25 / 0.421 KLOC. |
+| Preparation time, meeting duration, rework time | not recorded | The planning estimate is not an actual measurement. |
+| Meeting rate | not calculable | Requires the actual meeting duration. |
+
+Later commits and PRs can corroborate that some findings were addressed, but they cannot truthfully recreate the missing meeting log. Obtain the original recorder's notes before claiming per-type counts, CAPA owners, due dates, or Verified status.
 
 ## Phases and timing
 Planning (week 8) -> overview (10 min) -> preparation (2-3 days, about 150-200 lines/hour) -> meeting (reader paraphrases, no fixing) -> rework -> follow-up verified by the moderator (week 10).
