@@ -47,7 +47,7 @@ async def test_wb_get_pruned_context_path1_reads_storage_then_returns_the_pruned
     assert result == [Turn(1, "model", "b")]
 
 
-# ---- GeminiAdapter.generate_response: V(G) = 5 ------------------------------------------------------------
+# ---- GeminiAdapter.generate_response: V(G) = 8 ------------------------------------------------------------
 
 async def test_wb_generate_response_path1_success_returns_the_text():
     """P1: N1 -> D1(no) -> D2(no) -> D3(no) -> D4(no) -> N10 extract -> return."""
@@ -79,8 +79,27 @@ async def test_wb_generate_response_path4_status_429_raises_provider_rate_limit_
         await adapter_with(lambda request: httpx.Response(429)).generate_response("hi")
 
 
-async def test_wb_generate_response_path5_status_500_raises_provider_bad_response_error():
-    """P5: D1 no -> D2 no -> D3 no -> D4 yes -> N9 raise ProviderBadResponseError (rejected)."""
+@pytest.mark.parametrize("status", [408, 504])
+async def test_wb_generate_response_path5_provider_timeout_status_raises_provider_timeout_error(status: int):
+    """P5: prior decisions no -> timeout-status decision yes -> ProviderTimeoutError."""
+    with pytest.raises(ProviderTimeoutError, match="timed out"):
+        await adapter_with(lambda request: httpx.Response(status)).generate_response("hi")
+
+
+async def test_wb_generate_response_path6_bad_credentials_raises_provider_bad_response_error():
+    """P6: prior decisions no -> credentials-status decision yes -> rejected error."""
+    with pytest.raises(ProviderBadResponseError, match="rejected"):
+        await adapter_with(lambda request: httpx.Response(401)).generate_response("hi")
+
+
+async def test_wb_generate_response_path7_unknown_model_raises_provider_bad_response_error():
+    """P7: prior decisions no -> credentials no -> 404 decision yes -> rejected error."""
+    with pytest.raises(ProviderBadResponseError, match="rejected"):
+        await adapter_with(lambda request: httpx.Response(404)).generate_response("hi")
+
+
+async def test_wb_generate_response_path8_other_http_status_raises_provider_bad_response_error():
+    """P8: all specific-status decisions no -> generic HTTP error decision yes -> rejected error."""
     with pytest.raises(ProviderBadResponseError, match="rejected"):
         await adapter_with(lambda request: httpx.Response(500)).generate_response("hi")
 
