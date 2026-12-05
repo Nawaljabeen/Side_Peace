@@ -1,7 +1,8 @@
 """Single-consumer write queue
 
 Callers submit async jobs; exactly one worker task runs them one at a time, in submission
-order. Two writes can therefore never overlap, so no locks are needed around the database.
+order, so two writes never overlap. Reads do not use the queue; every use of the connection,
+reads and writes alike, also takes the adapter's lock (see docs/thread-safety.md).
 The worker starts lazily on the first submit, because it needs a running event loop.
 """
 import asyncio
@@ -43,6 +44,13 @@ class WriteQueue:
             except Exception as exc:  # forwarded to the awaiting caller; one failed job must not kill the worker
                 if not future.done():
                     future.set_exception(exc)
+            except asyncio.CancelledError:
+                # The job cancelled itself: tell its caller, keep serving. If stop() cancelled the worker
+                # instead, the task is being cancelled and the error must go on.
+                if not future.done():
+                    future.cancel()
+                if asyncio.current_task().cancelling():
+                    raise
             else:
                 if not future.done():
                     future.set_result(result)

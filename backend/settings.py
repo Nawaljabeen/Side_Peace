@@ -26,6 +26,23 @@ class Settings:
     max_context_tokens: int
 
 
+def _strip_quotes(value: str) -> str:
+    """Remove one matching pair of surrounding quotes; anything else is returned unchanged."""
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        return value[1:-1]
+    return value
+
+
+def _parse_env_line(line: str) -> tuple[str, str] | None:
+    """KEY=VALUE gives (name, value); blank, comment and malformed lines give None."""
+    line = line.strip()
+    if not line or line.startswith("#") or "=" not in line:
+        return None
+    name, _, value = line.partition("=")
+    name = name.strip()
+    return (name, _strip_quotes(value.strip())) if name else None
+
+
 def load_env_file(path: Path) -> dict[str, str]:
     """Read KEY=VALUE lines. Comments, blank lines and malformed lines are skipped."""
     try:
@@ -37,17 +54,10 @@ def load_env_file(path: Path) -> dict[str, str]:
 
     values: dict[str, str] = {}
     for line in text.splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
-            continue
-        name, _, value = line.partition("=")
-        name, value = name.strip(), value.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-            value = value[1:-1]
-        if name:
-            values[name] = value
+        parsed = _parse_env_line(line)
+        if parsed is not None:
+            values[parsed[0]] = parsed[1]
     return values
-
 
 def _positive_int(values: Mapping[str, str], name: str, default: int) -> int:
     if name not in values:

@@ -51,7 +51,7 @@ def create_app(
         allow_methods=["GET", "POST"],
         allow_headers=["Content-Type"],
     )
-    register_error_handlers(app)
+    register_error_handlers(app, EXTENSION_ORIGIN_REGEX)
     app.include_router(health_router)
     app.include_router(sync_router)
     app.include_router(query_router)
