@@ -1,4 +1,4 @@
-"""SessionManager: application-level API over storage and context pruning.
+"""SessionManager: application-level API over storage and context pruning (REQ-F03).
 
 Both collaborators are injected (Dependency Inversion): it knows the AbstractStorageAdapter
 interface and anything with a prune() method, never sqlite3 or a concrete pruner.

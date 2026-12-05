@@ -1,4 +1,4 @@
-"""SQLite storage adapter (Singleton).
+"""SQLite storage adapter (Singleton). Implements REQ-F03, REQ-Q05 and REQ-Q07.
 
 One adapter object owns the one connection to the database file. Parameterised SQL only.
 I/O runs in a worker thread (asyncio.to_thread) so the event loop is never blocked.

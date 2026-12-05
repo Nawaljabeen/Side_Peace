@@ -1,4 +1,4 @@
-"""POST /query: answer a side question from the session's pruned history, without touching the main chat.
+"""POST /query: answer a side question from the session's pruned history, without touching the main chat (REQ-F02, REQ-F05).
 
 The question and the answer are NOT stored (M2 decision): the side panel keeps its own display.
 """
@@ -24,6 +24,8 @@ async def query(
     context = await sessions.get_pruned_context(body.session_id)
     prompt = PromptFactory.build_sidekick_prompt(context, body.text)
     answer = await provider.generate_response(prompt)
+    # Deliberate second check (Fagan D-21): GeminiAdapter already refuses blank answers, but this route
+    # must not trust every future provider to do the same.
     if not answer.strip():
         raise ProviderBadResponseError("the provider returned an empty answer")
     response.headers["Cache-Control"] = "no-store"

@@ -1,4 +1,4 @@
-"""Request and response models: the API contract in code (docs/api-contract.md).
+"""Request and response models: the API contract in code (docs/api-contract.md; REQ-F05).
 
 Strict mode: "0" is not an integer index, 123 is not a text. Limits come from one constant each.
 """

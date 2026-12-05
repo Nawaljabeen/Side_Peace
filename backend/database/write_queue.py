@@ -1,4 +1,4 @@
-"""Single-consumer write queue
+"""Single-consumer write queue (REQ-Q05, REQ-Q06).
 
 Callers submit async jobs; exactly one worker task runs them one at a time, in submission
 order. Two writes can therefore never overlap, so no locks are needed around the database.
