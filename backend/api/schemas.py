@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from services.models import MAX_TURN_TEXT_LENGTH, MAX_TURN_INDEX
+from services.models import MAX_TURN_INDEX, MAX_TURN_TEXT_LENGTH
 from services.prompt_factory import MAX_QUESTION_LENGTH
 
 SESSION_ID_PATTERN = r"^[A-Za-z0-9_-]+$"
