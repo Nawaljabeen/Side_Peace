@@ -7,7 +7,8 @@ Implementations raise ProviderTimeoutError, ProviderRateLimitError or ProviderBa
 from abc import ABC, abstractmethod
 
 
-class AbstractLLMProvider(ABC):
+# One method is the whole provider contract; a new provider is a new subclass (OCP).
+class AbstractLLMProvider(ABC):  # pylint: disable=too-few-public-methods
     @abstractmethod
     async def generate_response(self, prompt: str) -> str:
         """Return the model's answer text for this prompt."""

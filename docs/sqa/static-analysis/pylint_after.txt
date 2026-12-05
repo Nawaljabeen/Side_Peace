@@ -1,0 +1,57 @@
+﻿************* Module main
+main.py:27:0: C0116: Missing function or method docstring (missing-function-docstring)
+main.py:40:19: W0718: Catching too general exception Exception (broad-exception-caught)
+main.py:35:23: W0613: Unused argument 'app' (unused-argument)
+************* Module server
+server.py:25:0: C0116: Missing function or method docstring (missing-function-docstring)
+server.py:36:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module settings
+settings.py:21:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module api.dependencies
+api\dependencies.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
+api\dependencies.py:12:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module api.error_handlers
+api\error_handlers.py:55:0: C0116: Missing function or method docstring (missing-function-docstring)
+api\error_handlers.py:62:28: W0613: Unused argument 'request' (unused-argument)
+************* Module api.health
+api\health.py:8:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module api.query
+api\query.py:18:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module api.schemas
+api\schemas.py:20:0: C0115: Missing class docstring (missing-class-docstring)
+api\schemas.py:27:4: C0116: Missing function or method docstring (missing-function-docstring)
+api\schemas.py:33:0: C0115: Missing class docstring (missing-class-docstring)
+api\schemas.py:38:0: C0115: Missing class docstring (missing-class-docstring)
+api\schemas.py:43:0: C0115: Missing class docstring (missing-class-docstring)
+api\schemas.py:49:4: C0116: Missing function or method docstring (missing-function-docstring)
+api\schemas.py:55:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module api.sync
+api\sync.py:13:0: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module database.base
+database\base.py:12:0: C0115: Missing class docstring (missing-class-docstring)
+database\base.py:19:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module database.session_manager
+database\session_manager.py:13:0: C0115: Missing class docstring (missing-class-docstring)
+database\session_manager.py:14:4: C0116: Missing function or method docstring (missing-function-docstring)
+database\session_manager.py:17:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module database.sqlite_adapter
+database\sqlite_adapter.py:25:0: C0115: Missing class docstring (missing-class-docstring)
+database\sqlite_adapter.py:51:4: C0116: Missing function or method docstring (missing-function-docstring)
+database\sqlite_adapter.py:65:4: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module database.write_queue
+database\write_queue.py:14:0: C0115: Missing class docstring (missing-class-docstring)
+database\write_queue.py:43:19: W0718: Catching too general exception Exception (broad-exception-caught)
+************* Module services.context_pruner
+services\context_pruner.py:29:4: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module services.gemini_adapter
+services\gemini_adapter.py:21:0: C0115: Missing class docstring (missing-class-docstring)
+services\gemini_adapter.py:70:4: C0116: Missing function or method docstring (missing-function-docstring)
+************* Module services.llm_provider
+services\llm_provider.py:11:0: C0115: Missing class docstring (missing-class-docstring)
+************* Module services.prompt_factory
+services\prompt_factory.py:16:0: C0115: Missing class docstring (missing-class-docstring)
+services\prompt_factory.py:18:4: C0116: Missing function or method docstring (missing-function-docstring)
+
+------------------------------------------------------------------
+Your code has been rated at 9.26/10 (previous run: 8.23/10, +1.03)
+
