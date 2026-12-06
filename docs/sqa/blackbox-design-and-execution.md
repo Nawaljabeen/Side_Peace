@@ -9,6 +9,10 @@ actually accepts, with every case executed against the final build and its real 
 Companion documents: `ui-blackbox-script.md` covers the manual UI script for the side panel (REQ-F04);
 this report covers the input-validation surface of the DOM engine and the extension bridge.
 
+> **Freeze correction (2026-12-06):** no `m3-baseline` tag exists in this repository yet. The statements
+> below that call this build a freeze/tag are provisional and must not be used as submission evidence.
+> The merged pre-freeze build is `main` at `b56c630`; its CI reports 32 files and 320 passing tests.
+
 ---
 
 ## 1. Method and scope
@@ -140,9 +144,9 @@ would reject, so the two layers agree by construction rather than by luck.
 
 | | |
 |---|---|
-| Build under test | `main` at the `m3-baseline` tag |
+| Build under test | pre-freeze `main` at `b56c630`; no `m3-baseline` tag exists yet |
 | Command | `cd extension && npm test` |
-| Result | **32 test files, 319 tests, 319 passed, 0 failed** |
+| Result | **32 test files, 320 tests, 320 passed, 0 failed** |
 | Cases in this report | 45, all automated, all passing |
 | Failures and resulting defects | None at this run. Defects found by earlier runs of these cases are recorded in the CAPA log |
 
