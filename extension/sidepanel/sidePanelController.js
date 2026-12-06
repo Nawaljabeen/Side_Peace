@@ -1,5 +1,15 @@
 import { MAX_QUERY_LENGTH } from "../shared/constants.js";
 
+export function validateQuestion(text) {
+  if (!text) {
+    return "Please type a question.";
+  }
+  if (text.length > MAX_QUERY_LENGTH) {
+    return `Question is too long (max ${MAX_QUERY_LENGTH} characters).`;
+  }
+  return null;
+}
+
 export class SidePanelController {
   constructor(bridge, elements) {
     this.bridge = bridge;
@@ -15,28 +25,25 @@ export class SidePanelController {
     const requestId = ++this.latestRequestId; // any submit invalidates a reply that is still in flight
     this.answerArea.textContent = "";
     this.submitButton.disabled = false; // nothing is in flight any more; a valid text disables it again below
-    if (!text) {
-      this.renderError("Please type a question.");
-      return;
-    }
-    if (text.length > MAX_QUERY_LENGTH) {
-      this.renderError(`Question is too long (max ${MAX_QUERY_LENGTH} characters).`);
+    const problem = validateQuestion(text);
+    if (problem) {
+      this.renderError(problem);
       return;
     }
     this.messageArea.textContent = "";
     this.submitButton.disabled = true;
     try {
       const answer = await this.bridge.sendQuery(text);
-      if (requestId === this.latestRequestId) {
+      if (this.#isCurrent(requestId)) {
         this.renderResponse(answer);
       }
     } catch (error) {
       console.error("Side query failed", error);
-      if (requestId === this.latestRequestId) {
+      if (this.#isCurrent(requestId)) {
         this.renderError("Could not reach the SidePeace server. Please try again.");
       }
     } finally {
-      if (requestId === this.latestRequestId) {
+      if (this.#isCurrent(requestId)) {
         this.submitButton.disabled = false;
       }
     }
@@ -48,5 +55,9 @@ export class SidePanelController {
 
   renderError(message) {
     this.messageArea.textContent = message;
+  }
+
+  #isCurrent(requestId) {
+    return requestId === this.latestRequestId;
   }
 }
