@@ -1,7 +1,6 @@
 # White-box test design: `ContextPruner.prune` (SE431)
 
-Derived from the built code in `backend/services/context_pruner.py` on branch `feature/context-pruner`
-(re-check against the final merged version before submission).
+Derived from the built code in `backend/services/context_pruner.py` on `main` at commit `5bdc906`.
 
 ```python
 def prune(self, turns):

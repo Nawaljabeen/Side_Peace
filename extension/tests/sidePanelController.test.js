@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { SidePanelController } from "../sidepanel/sidePanelController.js";
+import { SidePanelController, validateQuestion } from "../sidepanel/sidePanelController.js";
 import { MAX_QUERY_LENGTH } from "../shared/constants.js";
 
 let elements;
@@ -29,6 +29,14 @@ beforeEach(() => {
     answerArea: document.getElementById("answer"),
   };
   bridge = { sendQuery: vi.fn().mockResolvedValue("canned answer") };
+});
+
+describe("validateQuestion (REQ-F04)", () => {
+  it("returns the user-facing validation problem or null for valid text", () => {
+    expect(validateQuestion("")).toMatch(/type a question/i);
+    expect(validateQuestion("x".repeat(MAX_QUERY_LENGTH + 1))).toMatch(/too long/i);
+    expect(validateQuestion("a valid side question")).toBeNull();
+  });
 });
 
 describe("SidePanelController input validation (REQ-F04)", () => {
