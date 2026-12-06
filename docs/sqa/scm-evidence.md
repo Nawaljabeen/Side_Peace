@@ -4,8 +4,9 @@ Documented SCM practices for SidePeace, with evidence taken from the repository 
 intent. Every figure below was measured on `main` and the command that produces it is given, so a reader
 can reproduce it.
 
-Repository: `Nawaljabeen/Side_Peace`. Baselines: **`m2-baseline`** at `ab88416`, **`m3-baseline`** at the
-M3 freeze.
+Repository: `Nawaljabeen/Side_Peace`. The existing baseline is **`m2-baseline`** at `ab88416`.
+**`m3-baseline` is planned for the M3 freeze but does not exist yet**; no pre-freeze value in this document
+should be presented as a frozen submission measurement.
 
 ---
 
@@ -113,7 +114,7 @@ touch, the pull requests they reviewed, and the quality deliverables they led.
 | Baseline | Tag | Commit | Contents |
 |---|---|---|---|
 | Milestone 2 | `m2-baseline` | `ab88416` | The system as submitted at M2: the frozen state every M2 figure refers to |
-| Milestone 3 | `m3-baseline` | created at the freeze | The submitted build; every number in both M3 documents is measured on this commit |
+| Milestone 3 | `m3-baseline` | **not created yet** | Create only after freeze CI is green, then rerun every M3 measurement on that tag |
 
 A baseline is created only after CI is green on the commit being tagged, and a GitHub release is created
 from the tag so the submitted state can be downloaded without a git client. Analysis tools are re-run on
