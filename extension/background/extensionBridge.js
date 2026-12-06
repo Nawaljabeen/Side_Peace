@@ -36,22 +36,10 @@ export class ExtensionBridge {
     timeoutMs = DEFAULT_TIMEOUT_MS,
     retryDelayMs = DEFAULT_RETRY_DELAY_MS,
   } = {}) {
-    if (typeof baseUrl !== "string" || baseUrl.trim() === "") {
-      throw new TypeError("baseUrl must be a non-empty string");
-    }
-    if (typeof fetchFn !== "function") {
-      throw new TypeError("fetchFn must be a function");
-    }
-    if (typeof timeoutMs !== "number" || !Number.isFinite(timeoutMs) || timeoutMs <= 0) {
-      throw new RangeError("timeoutMs must be a positive finite number");
-    }
-    if (typeof retryDelayMs !== "number" || !Number.isFinite(retryDelayMs) || retryDelayMs < 0) {
-      throw new RangeError("retryDelayMs must be a finite number of 0 or more");
-    }
-    this.#baseUrl = baseUrl.trim().replace(/\/+$/, "");
-    this.#fetchFn = fetchFn;
-    this.#timeoutMs = timeoutMs;
-    this.#retryDelayMs = retryDelayMs;
+    this.#baseUrl = requireNonEmptyString(baseUrl, "baseUrl must be a non-empty string").replace(/\/+$/, "");
+    this.#fetchFn = requireFunction(fetchFn, "fetchFn must be a function");
+    this.#timeoutMs = requireNumberAbove(timeoutMs, 0, "timeoutMs must be a positive finite number");
+    this.#retryDelayMs = requireNumberAtLeast(retryDelayMs, 0, "retryDelayMs must be a finite number of 0 or more");
   }
 
   /** Ask a side question (POST /query). Resolves to the answer text. */
@@ -181,6 +169,41 @@ function errorForStatus(status, body) {
     return new ValidationError(message, { code });
   }
   return new ServerError(message, { status, code });
+}
+
+// Option guards for the constructor. Each one checks a single option and returns it ready to store, so the
+// constructor reads as four assignments instead of four validation blocks.
+
+/** @returns {string} the trimmed value. @throws {TypeError} when it is not a non-empty string. */
+function requireNonEmptyString(value, message) {
+  if (typeof value !== "string" || value.trim() === "") {
+    throw new TypeError(message);
+  }
+  return value.trim();
+}
+
+/** @returns {Function} the value. @throws {TypeError} when it is not callable. */
+function requireFunction(value, message) {
+  if (typeof value !== "function") {
+    throw new TypeError(message);
+  }
+  return value;
+}
+
+/** @returns {number} the value. @throws {RangeError} unless it is a finite number greater than `limit`. */
+function requireNumberAbove(value, limit, message) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= limit) {
+    throw new RangeError(message);
+  }
+  return value;
+}
+
+/** @returns {number} the value. @throws {RangeError} unless it is a finite number of `limit` or more. */
+function requireNumberAtLeast(value, limit, message) {
+  if (typeof value !== "number" || !Number.isFinite(value) || value < limit) {
+    throw new RangeError(message);
+  }
+  return value;
 }
 
 function assertValidSessionId(sessionId) {
