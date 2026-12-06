@@ -1,10 +1,11 @@
 # Black-box test design and execution report (SE431 M3)
 
 Equivalence Partitioning (EP) and Boundary Value Analysis (BVA) applied to the inputs the extension
-actually accepts, with every case executed against the final build and its real result recorded.
+actually accepts. The execution result below is real pre-freeze evidence; it is not final-build evidence
+until the same command is rerun on the `m3-baseline` tag.
 
-**Executed on:** `main` at the M3 freeze commit (see §6 — re-run and the SHA recorded at the tag).
-**Command:** `cd extension && npm test` · **Result at the time of writing: 32 files, 319 passed, 0 failed.**
+**Executed on:** pre-freeze `main` at `b56c630` (see §6 — rerun and record the SHA at `m3-baseline`).
+**Command:** `cd extension && npm test` · **Result: 32 files, 320 passed, 0 failed.**
 
 Companion documents: `ui-blackbox-script.md` covers the manual UI script for the side panel (REQ-F04);
 this report covers the input-validation surface of the DOM engine and the extension bridge.
