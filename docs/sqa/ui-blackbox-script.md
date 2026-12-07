@@ -40,4 +40,12 @@ titles) is cropped out. Answers come from the demo bridge (a question containing
 
 Remaining limit: real answers need Nazaar's `/query` and Nawal's ExtensionBridge; until they merge the answers are demo text.
 
+## Final live gateway check (2026-12-07)
+
+`../evidence/live-gemini-m3-200.png` records the terminal output from a manual pre-freeze round trip:
+`GET /health`, `POST /sync`, the Gemini provider request, and `POST /query` each returned HTTP 200.
+It is gateway evidence only: it proves the local backend, stored context, provider, and query path worked
+together. It does **not** replace the side-panel screenshots above or claim to cover the injected failure
+scenarios that still need their own visual evidence.
+
 **Correction:** an earlier version of this document claimed the extension's service worker had started. That was wrong: the worker I saw belonged to Chrome's built-in "Google Network Speech" component, because `--load-extension` is ignored in current branded Chrome. The extension was not actually loaded in that run; the results above come from the corrected run.
