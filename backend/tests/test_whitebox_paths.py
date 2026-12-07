@@ -1,17 +1,19 @@
 """White-box basis-path tests (SE431). One named test per basis path of each function.
 
-Paths are derived from the control flow graphs in docs/sqa/whitebox-session-gemini.md, drawn from the
-code on main (radon cc: get_pruned_context V(G)=1, generate_response V(G)=5, _extract_text V(G)=4).
-Requirements: REQ-F03 (session history), REQ-Q02 (provider failures become typed errors).
+Paths are derived from the control flow graphs in docs/sqa/whitebox-session-gemini.md and
+docs/sqa/whitebox-load-env-file.md, drawn from the code on main (radon cc: get_pruned_context V(G)=1,
+generate_response V(G)=8, _extract_text V(G)=4, load_env_file V(G)=5).
+Requirements: REQ-F02 (settings), REQ-F03 (session history), REQ-Q02 (provider failures become typed errors).
 """
 import httpx
 import pytest
 
 from database.memory_adapter import InMemoryAdapter
 from database.session_manager import SessionManager
-from errors import ProviderBadResponseError, ProviderRateLimitError, ProviderTimeoutError
+from errors import ConfigError, ProviderBadResponseError, ProviderRateLimitError, ProviderTimeoutError
 from services.gemini_adapter import GeminiAdapter
 from services.models import Turn
+from settings import load_env_file
 
 
 def adapter_with(handler) -> GeminiAdapter:
@@ -127,3 +129,40 @@ def test_wb_extract_text_path4_zero_parts_raises_provider_bad_response_error():
     """P4: D1 no -> D2 no (loop body never runs) -> D3 yes -> raise (empty answer)."""
     with pytest.raises(ProviderBadResponseError, match="empty answer"):
         GeminiAdapter._extract_text(httpx.Response(200, json={"candidates": [{"content": {"parts": []}}]}))
+
+
+# ---- settings.load_env_file: V(G) = 5 (after the refactor in 1a778c5) ----------------------------------------
+# CFG: docs/sqa/cfg/cfg-load-env-file-after.png. Decisions: N2 FileNotFoundError, N4 other OSError,
+# N7 loop "another line", N10 "parsed is not None".
+
+
+def test_wb_load_env_file_path1_missing_file_returns_an_empty_dict(tmp_path):
+    """P1: N1-N2(yes)-N3-EXIT."""
+    assert load_env_file(tmp_path / "no-such.env") == {}
+
+
+def test_wb_load_env_file_path2_unreadable_path_raises_config_error(tmp_path):
+    """P2: N1-N2(no)-N4(yes)-N5-EXIT. A directory is not a FileNotFoundError but is an OSError."""
+    with pytest.raises(ConfigError, match="could not be read"):
+        load_env_file(tmp_path)
+
+
+def test_wb_load_env_file_path3_empty_file_skips_the_loop_and_returns_an_empty_dict(tmp_path):
+    """P3: N1-N2(no)-N4(no)-N6-N7(no)-N8-EXIT. The loop body never runs."""
+    env = tmp_path / ".env"
+    env.write_text("", encoding="utf-8")
+    assert load_env_file(env) == {}
+
+
+def test_wb_load_env_file_path4_valid_line_is_stored(tmp_path):
+    """P4: ...-N7(yes)-N9-N10(yes)-N11-N7(no)-N8-EXIT."""
+    env = tmp_path / ".env"
+    env.write_text("GEMINI_MODEL=m\n", encoding="utf-8")
+    assert load_env_file(env) == {"GEMINI_MODEL": "m"}
+
+
+def test_wb_load_env_file_path5_comment_line_is_skipped(tmp_path):
+    """P5: ...-N7(yes)-N9-N10(no)-N7(no)-N8-EXIT."""
+    env = tmp_path / ".env"
+    env.write_text("# a comment\n", encoding="utf-8")
+    assert load_env_file(env) == {}
