@@ -28,7 +28,7 @@ The commands are the same as in `static-analysis-final.md`, with one stated diff
 | Measure | Final report (after PR #65) | **Freeze `652f034`** | Note |
 |---|---|---|---|
 | Pylint score (source only) | 9.26/10 | **9.28/10** | |
-| Pylint findings | 36 | **37** | 33 convention (18 missing function docstrings, 15 missing class docstrings) and 4 warnings (2 unused argument, 2 broad exception caught, both justified at the site). None is an error or a refactor-class finding. The difference of one against the final report was not traced, and the interpreter differs. |
+| Pylint findings | 36 | **37** | 33 convention (18 missing function docstrings, 15 missing class docstrings) and 4 warnings (2 unused argument, 2 broad exception caught, both justified at the site). None is an error or a refactor-class finding. The one extra finding against the final report is a missing docstring in code merged with the Fagan group PRs between the static-analysis branch's base and `main`; at `d0e4d8c`, when PR #65 merged, the count was already 37 (traced and reproduced by Nawal on a clean clone). It is new code without a docstring, not a regression. |
 | Ruff findings, project config | 5 | **5** | 3 × B008 (FastAPI `Depends` defaults, by design) and 2 × BLE001 (the deliberate catch-alls) |
 | Bandit | 0 issues | **0 issues** in 695 lines | |
 | Radon blocks at C or worse | 0 | **0** | average complexity A (2.48) |
