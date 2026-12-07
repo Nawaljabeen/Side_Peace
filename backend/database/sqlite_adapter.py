@@ -9,9 +9,9 @@ import asyncio
 import logging
 import sqlite3
 import threading
-import settings
 from pathlib import Path
 
+import settings
 from database.base import AbstractStorageAdapter
 from database.write_queue import WriteQueue
 from errors import StorageError

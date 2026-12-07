@@ -1,4 +1,6 @@
-"""POST /query: answer a side question from the session's pruned history, without touching the main chat (REQ-F02, REQ-F05).
+"""POST /query: answer a side question from the session's pruned history.
+
+Does not touch the main chat (REQ-F02, REQ-F05).
 
 The question and the answer are NOT stored (M2 decision): the side panel keeps its own display.
 """
