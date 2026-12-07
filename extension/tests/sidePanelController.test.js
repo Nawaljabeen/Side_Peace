@@ -220,3 +220,23 @@ describe("SidePanelController keeps the typed text after a rejected submit (REQ-
     expect(bridge.sendQuery).not.toHaveBeenCalled();
   });
 });
+
+describe("SidePanelController ignores a stale failure (REQ-F04, REQ-Q02)", () => {
+  it("does not show an older request's error once a newer request has answered", async () => {
+    const first = deferred();
+    bridge.sendQuery.mockReturnValueOnce(first.promise).mockResolvedValueOnce("second answer");
+    const controller = new SidePanelController(bridge, elements);
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    elements.input.value = "first question";
+    const firstSubmission = controller.handleUserSubmit();
+    elements.input.value = "second question";
+    await controller.handleUserSubmit();
+    first.reject(new Error("the first request failed late"));
+    await firstSubmission;
+
+    expect(elements.answerArea.textContent).toBe("second answer");
+    expect(elements.messageArea.textContent).toBe("");
+    expect(elements.submitButton.disabled).toBe(false);
+  });
+});
