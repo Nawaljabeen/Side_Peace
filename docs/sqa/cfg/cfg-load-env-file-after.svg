@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1010" viewBox="0 0 1000 1010" font-family="Arial" font-size="13">
+<rect width="1000" height="1010" fill="white"/>
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#333"/></marker></defs>
+<text x="16" y="26" font-size="15" font-weight="bold">CFG: settings.load_env_file (after refactor 1a778c5)   N=12  E=15  V(G)=E-N+2=5</text>
+<polyline points="300,95 300,135" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="445,180 530,180" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="492" y="176" font-size="12" fill="#a00">yes</text>
+<polyline points="300,225 300,255" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="304" y="236" font-size="12" fill="#a00">no</text>
+<polyline points="445,300 530,300" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="492" y="296" font-size="12" fill="#a00">yes</text>
+<polyline points="300,345 300,385" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="304" y="361" font-size="12" fill="#a00">no</text>
+<polyline points="300,435 300,475" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="300,565 300,605" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="304" y="581" font-size="12" fill="#a00">yes</text>
+<polyline points="445,520 530,520" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="492" y="516" font-size="12" fill="#a00">no</text>
+<polyline points="300,655 300,695" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="300,785 300,835" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="304" y="806" font-size="12" fill="#a00">yes</text>
+<polyline points="155,740 100,740 100,520 155,520" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<text x="132" y="736" font-size="12" fill="#a00">no</text>
+<polyline points="300,885 300,905 60,905 60,520 155,520" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="750,180 880,180 880,938" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="750,300 880,300 880,938" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<polyline points="750,520 880,520 880,938" fill="none" stroke="#333" stroke-width="1.4" marker-end="url(#a)"/>
+<rect x="150.0" y="45.0" width="300" height="50" rx="6" fill="#dae8fc" stroke="#333"/>
+<text x="300" y="66" text-anchor="middle">N1: try: text = Path(path)</text>
+<text x="300" y="82" text-anchor="middle">.read_text(encoding=utf-8)</text>
+<polygon points="300,135.0 445.0,180 300,225.0 155.0,180" fill="#fff2cc" stroke="#333"/>
+<text x="300" y="184" text-anchor="middle">N2: FileNotFoundError?</text>
+<rect x="530.0" y="155.0" width="220" height="50" rx="6" fill="#dae8fc" stroke="#333"/>
+<text x="640" y="184" text-anchor="middle">N3: return {}</text>
+<polygon points="300,255.0 445.0,300 300,345.0 155.0,300" fill="#fff2cc" stroke="#333"/>
+<text x="300" y="304" text-anchor="middle">N4: other OSError?</text>
+<rect x="530.0" y="275.0" width="220" height="50" rx="6" fill="#f8cecc" stroke="#333"/>
+<text x="640" y="304" text-anchor="middle">N5: raise ConfigError</text>
+<rect x="150.0" y="385.0" width="300" height="50" rx="6" fill="#dae8fc" stroke="#333"/>
+<text x="300" y="414" text-anchor="middle">N6: values = {}</text>
+<polygon points="300,475.0 445.0,520 300,565.0 155.0,520" fill="#fff2cc" stroke="#333"/>
+<text x="300" y="516" text-anchor="middle">N7: another line in</text>
+<text x="300" y="532" text-anchor="middle">text.splitlines()?</text>
+<rect x="530.0" y="495.0" width="220" height="50" rx="6" fill="#dae8fc" stroke="#333"/>
+<text x="640" y="524" text-anchor="middle">N8: return values</text>
+<rect x="150.0" y="605.0" width="300" height="50" rx="6" fill="#dae8fc" stroke="#333"/>
+<text x="300" y="634" text-anchor="middle">N9: parsed = _parse_env_line(line)</text>
+<polygon points="300,695.0 445.0,740 300,785.0 155.0,740" fill="#fff2cc" stroke="#333"/>
+<text x="300" y="744" text-anchor="middle">N10: parsed is not None?</text>
+<rect x="150.0" y="835.0" width="300" height="50" rx="6" fill="#dae8fc" stroke="#333"/>
+<text x="300" y="864" text-anchor="middle">N11: values[parsed[0]] = parsed[1]</text>
+<ellipse cx="880" cy="960" rx="45.0" ry="22.0" fill="#e1d5e7" stroke="#333"/>
+<text x="880" y="964" text-anchor="middle">EXIT</text>
+</svg>
