@@ -1,6 +1,6 @@
 # Fagan inspection: meeting kit (planning draft; the meeting was run by Moderator Nawal, Ammar was Reader)
 
-Frozen SHA `e0192a5`; scope and roles in `fagan-checklist.md`. Date and outside inspector: _TBD_ (record them in the planning table when booked).
+Frozen SHA `e0192a5`; scope and roles in `fagan-checklist.md`. The meeting was held on 2026-11-22 with outside inspectors Bareera and Zouhair (recorded in `fagan-checklist.md`); the invite text below is the original planning draft and its roles were superseded.
 
 ## Before the meeting (preparation phase, 2-3 hours each for 421 lines)
 - Author (Nazaar): sends the overview (what each of the 8 files does, design decisions, known items) at least a day before.
