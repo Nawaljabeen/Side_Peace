@@ -1,0 +1,54 @@
+
+===== 2026-12-07T15:55:34.773Z extension loaded, id khlgoioiljhkdgldkjhmjkjeoiejnaef
+
+===== 2026-12-07T15:55:45.200Z e2e-04-backend-down-startup.png: {"status":"Server: not running (answers need the backend)"}
+
+===== 2026-12-07T15:55:46.102Z e2e-05-backend-down-ask.png: {"status":"Server: not running (answers need the backend)","message":"Could not reach the SidePeace server. Please try again.","answer":"","buttonDisabled":false}
+
+===== 2026-12-07T15:55:46.107Z START server.py (normal)
+INFO:     Started server process [28540]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61106 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61109 - "GET /health HTTP/1.1" 200 OK
+2026-12-07 20:57:01,716 INFO httpx HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:61109 - "POST /query HTTP/1.1" 200 OK
+
+===== 2026-12-07T15:57:02.212Z e2e-06-midsession-1-answer.png: {"status":"Server: connected","message":"","answer":"A mutex is a synchronization primitive used in programming to prevent multiple threads from accessing a shared resource simultaneously, ensuring data consistency and preventing race conditions.","buttonDisabled":false}
+
+===== 2026-12-07T15:57:02.213Z STOP server.py (process killed)
+
+===== 2026-12-07T15:57:04.322Z e2e-07-midsession-2-server-stopped.png: {"status":"Server: connected","message":"Could not reach the SidePeace server. Please try again.","answer":"","buttonDisabled":false}
+
+===== 2026-12-07T15:57:04.323Z START server.py (restarted)
+INFO:     Started server process [28360]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61318 - "GET /health HTTP/1.1" 200 OK
+2026-12-07 20:58:39,835 INFO httpx HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent "HTTP/1.1 200 OK"
+INFO:     127.0.0.1:61320 - "POST /query HTTP/1.1" 200 OK
+
+===== 2026-12-07T15:58:40.339Z e2e-08-midsession-3-recovered.png: {"status":"Server: connected","message":"","answer":"A mutex (short for mutual exclusion) is a synchronization primitive used in computer programming to prevent multiple threads from accessing a shared resource simultaneously.","buttonDisabled":false}
+
+===== 2026-12-07T15:58:40.340Z OVER-LENGTH: 2001 characters; the server log below must show no new POST /query
+
+===== 2026-12-07T15:58:42.160Z e2e-09-over-length.png: {"status":"Server: connected","message":"Question is too long (max 2000 characters).","answer":"","buttonDisabled":false}
+
+===== 2026-12-07T15:58:43.173Z STOP server.py (process killed)
+
+===== 2026-12-07T15:58:44.741Z START server.py (GEMINI_MODEL=sidepeace-no-such-model)
+INFO:     Started server process [23108]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61431 - "GET /health HTTP/1.1" 200 OK
+2026-12-07 20:59:17,902 INFO httpx HTTP Request: POST https://generativelanguage.googleapis.com/v1beta/models/sidepeace-no-such-model:generateContent "HTTP/1.1 404 Not Found"
+2026-12-07 20:59:17,928 ERROR sidepeace gemini does not know the model (status 404): check GEMINI_MODEL
+2026-12-07 20:59:17,929 WARNING sidepeace provider_bad_response path=/query type=ProviderBadResponseError
+INFO:     127.0.0.1:61433 - "POST /query HTTP/1.1" 502 Bad Gateway
+
+===== 2026-12-07T15:59:18.391Z e2e-10-provider-failure.png: {"status":"Server: connected","message":"Could not reach the SidePeace server. Please try again.","answer":"","buttonDisabled":false}
+
+===== 2026-12-07T15:59:18.392Z STOP server.py (process killed)
