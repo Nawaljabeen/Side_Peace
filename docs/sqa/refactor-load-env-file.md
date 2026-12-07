@@ -49,3 +49,7 @@ settings.py
 1a778c5 refactor(backend): extract env line parsing and quote stripping from load_env_file
 08b2195 test(backend): verify - pin load_env_file parsing before the refactor
 ```
+
+## White-box view
+
+The CFGs of the function before (V(G) 11) and after (V(G) 5), with one basis-path test per path of the new version, are in `whitebox-load-env-file.md`.
