@@ -5,7 +5,7 @@ intent. Every figure below was measured on `main` and the command that produces 
 can reproduce it.
 
 Repository: `Nawaljabeen/Side_Peace`. The existing baseline is **`m2-baseline`** at `ab88416`.
-**`m3-baseline` is planned for the M3 freeze but does not exist yet**; no pre-freeze value in this document
+**`m3-baseline` marks the M3 freeze (code commit `652f034`, tagged 2026-12-07; numbers in `m3-freeze-results.md`)**. Earlier wording: it was planned but did not exist yet; no pre-freeze value in this document
 should be presented as a frozen submission measurement.
 
 ---

@@ -1,0 +1,54 @@
+B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+  --> api\query.py:23:32
+   |
+21 |     body: QueryRequest,
+22 |     response: Response,
+23 |     sessions: SessionManager = Depends(get_session_manager),
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+24 |     provider: AbstractLLMProvider = Depends(get_provider),
+25 | ) -> QueryResponse:
+   |
+
+B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+  --> api\query.py:24:37
+   |
+22 |     response: Response,
+23 |     sessions: SessionManager = Depends(get_session_manager),
+24 |     provider: AbstractLLMProvider = Depends(get_provider),
+   |                                     ^^^^^^^^^^^^^^^^^^^^^
+25 | ) -> QueryResponse:
+26 |     context = await sessions.get_pruned_context(body.session_id)
+   |
+
+B008 Do not perform function call `Depends` in argument defaults; instead, perform the call within the function, or read the default from a module-level singleton variable
+  --> api\sync.py:13:62
+   |
+12 | @router.post("/sync", response_model=SyncResponse)
+13 | async def sync(body: SyncRequest, sessions: SessionManager = Depends(get_session_manager)) -> SyncResponse:
+   |                                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+14 |     turn = Turn(index=body.turn.index, role=body.turn.role, text=body.turn.text)
+15 |     turn_count = await sessions.add_turn(body.session_id, turn)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> database\write_queue.py:44:20
+   |
+42 |             try:
+43 |                 result = await job()
+44 |             except Exception as exc:  # forwarded to the awaiting caller; one failed job must not kill the worker
+   |                    ^^^^^^^^^
+45 |                 if not future.done():
+46 |                     future.set_exception(exc)
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> main.py:40:20
+   |
+38 |             try:
+39 |                 await hook()
+40 |             except Exception as exc:  # one failing cleanup must not stop the others
+   |                    ^^^^^^^^^
+41 |                 logger.error("shutdown hook failed: %s", type(exc).__name__)
+   |
+
+Found 5 errors.
