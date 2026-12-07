@@ -10,6 +10,8 @@ until the same command is rerun on the `m3-baseline` tag.
 Companion documents: `ui-blackbox-script.md` covers the manual UI script for the side panel (REQ-F04);
 this report covers the input-validation surface of the DOM engine and the extension bridge.
 
+> **Freeze update (2026-12-07):** `m3-baseline` now marks the M3 freeze; the code is commit `652f034`, and the CI test and coverage numbers for it are in `docs/sqa/m3-freeze-results.md`. The black-box cases in this report were executed on the commit named in it and were not re-executed separately at the tag.
+
 > **Freeze correction (2026-12-06):** no `m3-baseline` tag exists in this repository yet. The statements
 > below that call this build a freeze/tag are provisional and must not be used as submission evidence.
 > The merged pre-freeze build is `main` at `b56c630`; its CI reports 32 files and 320 passing tests.

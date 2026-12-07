@@ -1,0 +1,5 @@
+extension (vitest + eslint)	Run tests with coverage	2026-12-07T16:32:08.7715646Z  Test Files  33 passed (33)
+extension (vitest + eslint)	Run tests with coverage	2026-12-07T16:32:08.7717451Z       Tests  322 passed (322)
+extension (vitest + eslint)	Run tests with coverage	2026-12-07T16:32:08.7793631Z All files          |   99.49 |    98.29 |     100 |   99.47 |                   
+backend (pytest)	Run tests with coverage	2026-12-07T16:32:00.0088592Z TOTAL                           532      2    99%
+backend (pytest)	Run tests with coverage	2026-12-07T16:32:00.0089332Z ======================= 377 passed, 2 warnings in 3.66s ========================
